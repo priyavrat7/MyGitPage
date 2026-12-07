@@ -29,7 +29,7 @@
     "aces/Loris#11311": "merged",
     "aces/Loris#11321": "open",
     "cisco-ai-defense/ai-defense-python-sdk#116": "merged",
-    "cisco-open/k8s-objectmatcher#110": "open",
+    "cisco-open/k8s-objectmatcher#110": "merged",
     "julia-pfarr/HarmoniCA#25": "merged",
     "julia-pfarr/HarmoniCA#28": "merged",
     "julia-pfarr/HarmoniCA#29": "merged",
@@ -40,18 +40,18 @@
   "public_only": {
     "closed": 3,
     "issues": 31,
-    "merged": 26,
-    "open": 23,
+    "merged": 27,
+    "open": 22,
     "prs": 52
   },
   "totals": {
     "closed": 4,
     "issues": 32,
     "merge_rate": 93,
-    "merged": 53,
-    "open": 26,
+    "merged": 54,
+    "open": 25,
     "prs": 83
   },
-  "updated": "2026-11-22",
+  "updated": "2026-12-07",
   "user": "priyavrat7"
 }
