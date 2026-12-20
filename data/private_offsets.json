@@ -1,9 +1,10 @@
 {
-  "_note": "Contributions the public API cannot see (private repos such as aces/CBIGR and private team repos). Edit by hand when they change.",
-  "as_of": "2026-11-21",
-  "prs": 31,
-  "merged": 27,
-  "open": 3,
+  "_note": "Counts from private repositories, which the public API cannot see. Written by scripts/update_private_counts.py.",
+  "as_of": "2026-12-19",
+  "prs": 35,
+  "merged": 30,
+  "open": 4,
   "closed": 1,
-  "issues": 1
+  "issues": 1,
+  "loris_fork_merged": 19
 }

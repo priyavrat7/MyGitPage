@@ -1,5 +1,5 @@
 title: Open source | Priyavrat Dev Sharma
-description: Contributions open source de Priyavrat Dev Sharma : deux avis de sécurité LORIS crédités, rétroportages de correctifs de sécurité, Cisco genielibs, SDK Meraki Dashboard API, k8s-objectmatcher, HarmoniCA et assurance qualité des versions LORIS.
+description: Contributions open source de Priyavrat Dev Sharma : avis de sécurité LORIS crédités, rétroportages de correctifs de sécurité, Cisco genielibs, SDK Meraki Dashboard API, k8s-objectmatcher, HarmoniCA et assurance qualité des versions LORIS.
 keywords: Priyavrat Sharma open source, avis de sécurité LORIS, GHSA, Cisco genielibs, pyATS, Meraki Dashboard API, k8s-objectmatcher, HarmoniCA, assurance qualité des versions, pull requests
 image: priv6.jpg
 ---
@@ -22,19 +22,19 @@ image: priv6.jpg
           <div class="stat"><b><span class="grad" data-stat="prs">83</span></b><span>Pull requests soumises</span></div>
           <div class="stat"><b><span class="grad" data-stat="merged">53</span></b><span>Fusionnées (<span data-stat="merge_rate">93</span>&nbsp;% des pull requests tranchées)</span></div>
           <div class="stat"><b><span class="grad" data-stat="issues">32</span></b><span>Tickets ouverts</span></div>
-          <div class="stat"><b><span class="grad">2</span></b><span>Avis de sécurité crédités</span></div>
+          <div class="stat"><b><span class="grad" data-stat="advisories">2</span></b><span>Avis de sécurité crédités</span></div>
           <div class="stat"><b><span class="grad">170+</span></b><span>Commentaires de révision et messages de discussion</span></div>
         </div>
-        <p class="note">Chiffres au <span data-updated>21 novembre 2026</span>.</p>
+        <p class="note">Chiffres au <span data-updated>19 décembre 2026</span>.</p>
       </div>
     </section>
 
     <!-- ADVISORIES -->
     <section class="section" id="security">
       <div class="wrap">
-        <div class="section-head reveal"><div><h2>Avis de sécurité</h2><p>Découverts par la modélisation des menaces RBAC et de la gestion des sessions de LORIS. Je suis le rapporteur crédité des deux. Publiés le 13 novembre 2026.</p></div></div>
-        <div class="grid g2">
-          <article class="card reveal">
+        <div class="section-head reveal"><div><h2>Avis de sécurité</h2><p>Avis publiés où je suis crédité comme rapporteur. Le contournement d'autorisation et l'IDOR ci-dessous découlent de la modélisation des menaces RBAC et de la gestion des sessions de LORIS (publiés le 13 novembre 2026).</p></div></div>
+        <div class="grid g2" data-advisory-list>
+          <article class="card reveal" data-advisory="GHSA-f488-7r46-r42v">
             <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill pub">Modérée · CVSS 5.4</span><span class="pill closed">CWE-862</span></div>
             <h3 class="mt-2">Contournement d'autorisation dans <code>user_accounts</code></h3>
             <p>Un utilisateur disposant uniquement de la permission « User Accounts: Create/Edit/View — Own Sites » pouvait lire et modifier des comptes utilisateurs hors de la portée de son site et de son projet en accédant directement à l'URL d'édition. La portée était appliquée dans la vue de liste, mais pas sur le point d'accès d'édition direct ni sur son enregistrement.</p>
@@ -44,7 +44,7 @@ image: priv6.jpg
             </ul>
             <div class="card-foot"><a class="link" href="https://github.com/aces/Loris/security/advisories/GHSA-f488-7r46-r42v" target="_blank" rel="noopener noreferrer">GHSA-f488-7r46-r42v <i class="bi bi-box-arrow-up-right"></i></a></div>
           </article>
-          <article class="card reveal">
+          <article class="card reveal" data-advisory="GHSA-3vv3-x7q8-46vr">
             <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill pub">Modérée · CVSS 4.3</span><span class="pill closed">CWE-639 · IDOR</span></div>
             <h3 class="mt-2">Contournement d'autorisation par clé contrôlée par l'utilisateur dans <code>timepoint_list</code></h3>
             <p>Un utilisateur authentifié sans accès au module Candidate pouvait atteindre les pages de liste d'instruments en fournissant des identifiants de candidats dans l'URL, ce qui permettait d'énumérer des dossiers de candidats et d'exposer leurs métadonnées.</p>
@@ -57,9 +57,9 @@ image: priv6.jpg
         </div>
 
         <details class="more-box reveal">
-          <summary>Rétroportages de correctifs de sécurité vers les branches de versions de LORIS <span>12 fusionnés · 15 ouverts</span></summary>
+          <summary>Rétroportages de correctifs de sécurité vers les branches de versions de LORIS <span><span data-stat="backports_merged">12</span> fusionnés · <span data-stat="backports_open">15</span> ouverts</span></summary>
           <div class="box-body">
-            <p class="muted small" style="margin-bottom:14px">J'ai rédigé ces rétroportages de correctifs de sécurité vers d'anciennes branches de versions prises en charge. Hormis les deux avis ci-dessus, les avis ont été signalés par d'autres personnes.</p>
+            <p class="muted small" style="margin-bottom:14px">J'ai rédigé ces rétroportages de correctifs de sécurité vers d'anciennes branches de versions prises en charge. Hormis ceux qui me sont crédités ci-dessus, les avis ont été signalés par d'autres personnes.</p>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>PR</th><th>Module / correctif</th><th>Avis</th><th>Branche</th><th>Statut</th></tr></thead>
@@ -76,13 +76,13 @@ image: priv6.jpg
                   <tr><td><a href="https://github.com/aces/Loris/pull/11290" target="_blank" rel="noopener noreferrer">#11290</a></td><td>Publication email</td><td>GHSA-6prw-34x8-3gpg</td><td>26.0</td><td><span class="pill merged" data-pr="aces/Loris#11290">Fusionnée</span></td></tr>
                   <tr><td><a href="https://github.com/aces/Loris/pull/11289" target="_blank" rel="noopener noreferrer">#11289</a></td><td>help_editor</td><td>GHSA-rch2-f5fw-cg95</td><td>26.0</td><td><span class="pill merged" data-pr="aces/Loris#11289">Fusionnée</span></td></tr>
                   <tr><td><a href="https://github.com/aces/Loris/pull/11276" target="_blank" rel="noopener noreferrer">#11276</a></td><td>survey_accounts</td><td>GHSA-776p-5pwh-vc8p</td><td>26.0</td><td><span class="pill merged" data-pr="aces/Loris#11276">Fusionnée</span></td></tr>
-                  <tr><td><a href="https://github.com/aces/Loris/pull/11343" target="_blank" rel="noopener noreferrer">#11343</a>, <a href="https://github.com/aces/Loris/pull/11344" target="_blank" rel="noopener noreferrer">#11344</a></td><td>candidate_parameters</td><td>GHSA-vfwx-wj8q-fp58</td><td>26.0, 27.0</td><td><span class="pill open">Ouverte</span></td></tr>
-                  <tr><td><a href="https://github.com/aces/Loris/pull/11339" target="_blank" rel="noopener noreferrer">#11339</a>, <a href="https://github.com/aces/Loris/pull/11340" target="_blank" rel="noopener noreferrer">#11340</a></td><td>document_repository</td><td>GHSA-7q8g-g764-4286</td><td>26.0, 27.0</td><td><span class="pill open">Ouverte</span></td></tr>
-                  <tr><td><a href="https://github.com/aces/Loris/pull/11335" target="_blank" rel="noopener noreferrer">#11335</a>, <a href="https://github.com/aces/Loris/pull/11336" target="_blank" rel="noopener noreferrer">#11336</a></td><td>data_release</td><td>GHSA-gc8r-37wr-jch6</td><td>26.0, 27.0</td><td><span class="pill open">Ouverte</span></td></tr>
-                  <tr><td><a href="https://github.com/aces/Loris/pull/11333" target="_blank" rel="noopener noreferrer">#11333</a>, <a href="https://github.com/aces/Loris/pull/11334" target="_blank" rel="noopener noreferrer">#11334</a></td><td>bvl_feedback</td><td>GHSA-q57f-8r6c-rj4c</td><td>26.0, 27.0</td><td><span class="pill open">Ouverte</span></td></tr>
-                  <tr><td><a href="https://github.com/aces/Loris/pull/11331" target="_blank" rel="noopener noreferrer">#11331</a>, <a href="https://github.com/aces/Loris/pull/11332" target="_blank" rel="noopener noreferrer">#11332</a></td><td>my_preferences</td><td>GHSA-wx4f-w3wh-2hwg</td><td>26.0, 27.0</td><td><span class="pill open">Ouverte</span></td></tr>
-                  <tr><td><a href="https://github.com/aces/Loris/pull/11325" target="_blank" rel="noopener noreferrer">#11325</a>, <a href="https://github.com/aces/Loris/pull/11326" target="_blank" rel="noopener noreferrer">#11326</a></td><td>API candidate ID authorization</td><td>GHSA-mhmh-hq54-22h6</td><td>26.0, 27.0</td><td><span class="pill open">Ouverte</span></td></tr>
-                  <tr><td><a href="https://github.com/aces/Loris/pull/11322" target="_blank" rel="noopener noreferrer">#11322</a>, <a href="https://github.com/aces/Loris/pull/11323" target="_blank" rel="noopener noreferrer">#11323</a></td><td>Database SQL injection</td><td>GHSA-vwrg-x293-r7g3</td><td>26.0, 27.0</td><td><span class="pill open">Ouverte</span></td></tr>
+                  <tr><td><a href="https://github.com/aces/Loris/pull/11343" target="_blank" rel="noopener noreferrer">#11343</a>, <a href="https://github.com/aces/Loris/pull/11344" target="_blank" rel="noopener noreferrer">#11344</a></td><td>candidate_parameters</td><td>GHSA-vfwx-wj8q-fp58</td><td>26.0, 27.0</td><td><span class="pill open" data-pr="aces/Loris#11343 aces/Loris#11344">Ouverte</span></td></tr>
+                  <tr><td><a href="https://github.com/aces/Loris/pull/11339" target="_blank" rel="noopener noreferrer">#11339</a>, <a href="https://github.com/aces/Loris/pull/11340" target="_blank" rel="noopener noreferrer">#11340</a></td><td>document_repository</td><td>GHSA-7q8g-g764-4286</td><td>26.0, 27.0</td><td><span class="pill open" data-pr="aces/Loris#11339 aces/Loris#11340">Ouverte</span></td></tr>
+                  <tr><td><a href="https://github.com/aces/Loris/pull/11335" target="_blank" rel="noopener noreferrer">#11335</a>, <a href="https://github.com/aces/Loris/pull/11336" target="_blank" rel="noopener noreferrer">#11336</a></td><td>data_release</td><td>GHSA-gc8r-37wr-jch6</td><td>26.0, 27.0</td><td><span class="pill open" data-pr="aces/Loris#11335 aces/Loris#11336">Ouverte</span></td></tr>
+                  <tr><td><a href="https://github.com/aces/Loris/pull/11333" target="_blank" rel="noopener noreferrer">#11333</a>, <a href="https://github.com/aces/Loris/pull/11334" target="_blank" rel="noopener noreferrer">#11334</a></td><td>bvl_feedback</td><td>GHSA-q57f-8r6c-rj4c</td><td>26.0, 27.0</td><td><span class="pill open" data-pr="aces/Loris#11333 aces/Loris#11334">Ouverte</span></td></tr>
+                  <tr><td><a href="https://github.com/aces/Loris/pull/11331" target="_blank" rel="noopener noreferrer">#11331</a>, <a href="https://github.com/aces/Loris/pull/11332" target="_blank" rel="noopener noreferrer">#11332</a></td><td>my_preferences</td><td>GHSA-wx4f-w3wh-2hwg</td><td>26.0, 27.0</td><td><span class="pill open" data-pr="aces/Loris#11331 aces/Loris#11332">Ouverte</span></td></tr>
+                  <tr><td><a href="https://github.com/aces/Loris/pull/11325" target="_blank" rel="noopener noreferrer">#11325</a>, <a href="https://github.com/aces/Loris/pull/11326" target="_blank" rel="noopener noreferrer">#11326</a></td><td>API candidate ID authorization</td><td>GHSA-mhmh-hq54-22h6</td><td>26.0, 27.0</td><td><span class="pill open" data-pr="aces/Loris#11325 aces/Loris#11326">Ouverte</span></td></tr>
+                  <tr><td><a href="https://github.com/aces/Loris/pull/11322" target="_blank" rel="noopener noreferrer">#11322</a>, <a href="https://github.com/aces/Loris/pull/11323" target="_blank" rel="noopener noreferrer">#11323</a></td><td>Database SQL injection</td><td>GHSA-vwrg-x293-r7g3</td><td>26.0, 27.0</td><td><span class="pill open" data-pr="aces/Loris#11322 aces/Loris#11323">Ouverte</span></td></tr>
                   <tr><td><a href="https://github.com/aces/Loris/pull/11321" target="_blank" rel="noopener noreferrer">#11321</a></td><td>Static file router path traversal</td><td>GHSA-rjf5-58hw-wc5f</td><td>26.0</td><td><span class="pill open" data-pr="aces/Loris#11321">Ouverte</span></td></tr>
                 </tbody>
               </table>
@@ -98,7 +98,7 @@ image: priv6.jpg
         <div class="section-head reveal"><div><h2>LORIS et CBIG</h2><p>LORIS est une plateforme web open source pour des études longitudinales et multisites en neurosciences et en recherche clinique (PHP, React, MySQL). CBIG en est l'extension de biobanque pour le Canadian Brain Imaging Group.</p></div><a class="more" href="https://github.com/aces/Loris" target="_blank" rel="noopener noreferrer">aces/Loris →</a></div>
 
         <div class="stats s3 reveal">
-          <div class="stat"><b><span class="grad">36</span></b><span>PR fusionnées : 18 dans le noyau de LORIS, 18 dans la version dérivée CBIG</span></div>
+          <div class="stat"><b><span class="grad" data-stat="loris_merged">37</span></b><span>PR fusionnées : <span data-stat="loris_core_merged">18</span> dans le noyau de LORIS, <span data-stat="loris_fork_merged">19</span> dans la version dérivée CBIG</span></div>
           <div class="stat"><b><span class="grad">20+</span></b><span>Défauts signalés lors de l'assurance qualité de LORIS 29.0 sur plus de 15 modules</span></div>
           <div class="stat"><b><span class="grad">140+</span></b><span>Commentaires de révision et messages de discussion dans LORIS et CBIG</span></div>
         </div>
@@ -125,10 +125,10 @@ image: priv6.jpg
 
         <div class="card mt-3 reveal">
           <span class="tag"><i class="bi bi-lock"></i> Version dérivée CBIG (dépôt privé)</span>
-          <h3>18 pull requests fusionnées dans l'extension de biobanque CBIG</h3>
+          <h3><span data-stat="loris_fork_merged">19</span> pull requests fusionnées dans l'extension de biobanque CBIG</h3>
           <p>Le dépôt est privé : le travail est donc résumé ici plutôt que lié.</p>
           <ul class="bullets">
-            <li><strong>Correctifs de sécurité :</strong> XSS dans le point d'accès AJAX de survey_accounts, contrôle d'accès de l'API de l'imaging browser, contournement d'autorisation de timepoint_list. Deux autres sont ouvertes : autorisation par identifiant de candidat et modification de dossiers de participants entre sites.</li>
+            <li><strong>Correctifs de sécurité :</strong> XSS dans le point d'accès AJAX de survey_accounts, contrôle d'accès de l'API de l'imaging browser, contournement d'autorisation de timepoint_list et modification de dossiers de participants entre sites.</li>
             <li><strong>Ingénierie des données :</strong> correctifs SQL idempotents pour créer et initialiser des projets et des cohortes de recherche et pour associer des visites de biospécimens existantes, ainsi qu'une réaffectation de candidats entre projets qui préserve les préfixes de leurs identifiants.</li>
             <li><strong>Outillage :</strong> modernisation du script de suppression de données de candidats, qui suit les dépendances de clés étrangères dans tout le schéma (ouverte, la plus importante discussion de conception du projet, avec plus de 140 commentaires), correction du BOM UTF-8 dans l'analyseur CSV et correction du chemin de sortie dans <code>drop_all_tables.php</code>.</li>
             <li><strong>Instruments cliniques et interface :</strong> libellés de séquences de capture IRM pour les formulaires Siemens et Philips, options d'évaluation neurologique, corrections de la liste déroulante des diagnostics, widget des comptes en attente du tableau de bord, corrections des pages de comptes utilisateurs et de permissions, et logos de partenaires sur la page de connexion pour 42 institutions.</li>
@@ -140,18 +140,18 @@ image: priv6.jpg
     <!-- CISCO & MERAKI -->
     <section class="section" id="cisco">
       <div class="wrap">
-        <div class="section-head reveal"><div><h2>Outils réseau Cisco et Meraki</h2><p>Sept pull requests vers des dépôts appartenant à Cisco et à Meraki : quatre fusionnées, deux approuvées en attente de la révision finale.</p></div></div>
+        <div class="section-head reveal"><div><h2>Outils réseau Cisco et Meraki</h2><p><span data-stat="cisco_prs">7</span> pull requests vers des dépôts appartenant à Cisco et à Meraki : <span data-stat="cisco_merged">5</span> fusionnées, <span data-stat="cisco_open">2</span> ouvertes.</p></div></div>
         <div class="table-wrap reveal">
           <table>
             <thead><tr><th>Dépôt</th><th>Changement</th><th>Statut</th></tr></thead>
             <tbody>
               <tr><td class="repo">CiscoTestAutomation/genielibs</td><td><a href="https://github.com/CiscoTestAutomation/genielibs/pull/208" target="_blank" rel="noopener noreferrer">#208</a> Mise à jour de l'épingle <code>pyasn1</code> de 0.6.0 à 0.6.4 pour corriger des vulnérabilités de déni de service (CVE-2026-23490, CVE-2026-30922, CVE-2026-59885)</td><td><span class="pill merged" data-pr="CiscoTestAutomation/genielibs#208">Fusionnée</span></td></tr>
-              <tr><td class="repo">CiscoTestAutomation/genielibs</td><td><a href="https://github.com/CiscoTestAutomation/genielibs/pull/210" target="_blank" rel="noopener noreferrer">#210</a> Fix igmp vrf KeyError<span class="sub">Approuvée, en attente d'une deuxième révision</span></td><td><span class="pill open" data-pr="CiscoTestAutomation/genielibs#210">Ouverte</span></td></tr>
+              <tr><td class="repo">CiscoTestAutomation/genielibs</td><td><a href="https://github.com/CiscoTestAutomation/genielibs/pull/210" target="_blank" rel="noopener noreferrer">#210</a> Fix igmp vrf KeyError</td><td><span class="pill open" data-pr="CiscoTestAutomation/genielibs#210">Ouverte</span></td></tr>
               <tr><td class="repo">CiscoTestAutomation/genielibs</td><td><a href="https://github.com/CiscoTestAutomation/genielibs/pull/212" target="_blank" rel="noopener noreferrer">#212</a> Remove stale mapper references and restore the missing Mock import in test setUp (issue #211)</td><td><span class="pill open" data-pr="CiscoTestAutomation/genielibs#212">Ouverte</span></td></tr>
               <tr><td class="repo">meraki/dashboard-api-python</td><td><a href="https://github.com/meraki/dashboard-api-python/pull/485" target="_blank" rel="noopener noreferrer">#485</a> Enregistrement des catégories d'API nac, secureConnect, support, users et assistant</td><td><span class="pill merged" data-pr="meraki/dashboard-api-python#485">Fusionnée</span></td></tr>
               <tr><td class="repo">meraki/dashboard-api-python</td><td><a href="https://github.com/meraki/dashboard-api-python/pull/498" target="_blank" rel="noopener noreferrer">#498</a> Test vérifiant l'initialisation des 22 catégories d'API (ticket #497)</td><td><span class="pill merged" data-pr="meraki/dashboard-api-python#498">Fusionnée</span></td></tr>
               <tr><td class="repo">cisco-ai-defense/ai-defense-python-sdk</td><td><a href="https://github.com/cisco-ai-defense/ai-defense-python-sdk/pull/116" target="_blank" rel="noopener noreferrer">#116</a> Correction d'un lien brisé vers le README des exemples agentsec (corrige #85)</td><td><span class="pill merged" data-pr="cisco-ai-defense/ai-defense-python-sdk#116">Fusionnée</span></td></tr>
-              <tr><td class="repo">cisco-open/k8s-objectmatcher</td><td><a href="https://github.com/cisco-open/k8s-objectmatcher/pull/110" target="_blank" rel="noopener noreferrer">#110</a> Les métadonnées de volumeClaimTemplate sont maintenant ignorées dans le calcul du diff, ce qui causait des diffs StatefulSet erronés (corrige #51, Go)<span class="sub">Approuvée, pas encore fusionnée</span></td><td><span class="pill open" data-pr="cisco-open/k8s-objectmatcher#110">Ouverte</span></td></tr>
+              <tr><td class="repo">cisco-open/k8s-objectmatcher</td><td><a href="https://github.com/cisco-open/k8s-objectmatcher/pull/110" target="_blank" rel="noopener noreferrer">#110</a> Les métadonnées de volumeClaimTemplate sont maintenant ignorées dans le calcul du diff, ce qui causait des diffs StatefulSet erronés (corrige #51, Go)</td><td><span class="pill merged" data-pr="cisco-open/k8s-objectmatcher#110">Fusionnée</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -162,7 +162,7 @@ image: priv6.jpg
     <!-- HARMONICA -->
     <section class="section alt" id="harmonica">
       <div class="wrap">
-        <div class="section-head reveal"><div><h2>HarmoniCA</h2><p>Un outil Python et Streamlit qui associe des éléments de questionnaires de plusieurs instruments à des dimensions de symptômes. Quatre pull requests fusionnées.</p></div><a class="more" href="https://github.com/julia-pfarr/HarmoniCA" target="_blank" rel="noopener noreferrer">Dépôt →</a></div>
+        <div class="section-head reveal"><div><h2>HarmoniCA</h2><p>Un outil Python et Streamlit qui associe des éléments de questionnaires de plusieurs instruments à des dimensions de symptômes. <span data-stat="harmonica_merged">4</span> pull requests fusionnées.</p></div><a class="more" href="https://github.com/julia-pfarr/HarmoniCA" target="_blank" rel="noopener noreferrer">Dépôt →</a></div>
         <div class="table-wrap reveal">
           <table>
             <thead><tr><th>PR</th><th>Changement</th><th>Statut</th></tr></thead>
@@ -177,13 +177,26 @@ image: priv6.jpg
       </div>
     </section>
 
+    <!-- ALL PROJECTS (filled from data/opensource.json) -->
+    <section class="section" id="projects-list" hidden>
+      <div class="wrap">
+        <div class="section-head"><div><h2>Projets avec des pull requests fusionnées</h2><p>Mis à jour automatiquement depuis GitHub, nouveaux projets compris. Dépôts publics seulement.</p></div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Dépôt</th><th>Fusionnées</th><th>Ouvertes</th></tr></thead>
+            <tbody data-repo-list></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <!-- QA -->
     <section class="section" id="qa">
       <div class="wrap">
         <div class="section-head reveal"><div><h2>Tickets et assurance qualité des versions</h2><p>32 tickets ouverts, la plupart issus de tests de la version LORIS 29.0 module par module. Chacun est un rapport reproductible et étiqueté.</p></div></div>
         <div class="grid g3">
           <div class="card reveal"><div class="icon-tile"><i class="bi bi-clipboard-check"></i></div><h3>Assurance qualité des versions à grande échelle</h3><p>Tests systématiques de LORIS 29.0 sur plus de 15 modules ayant produit plus de 20 rapports de défauts.</p></div>
-          <div class="card reveal"><div class="icon-tile"><i class="bi bi-shield-exclamation"></i></div><h3>Constats de sécurité</h3><p>Deux avis crédités, ainsi que des sessions qui restent actives après une réinitialisation de mot de passe par un administrateur et des erreurs 500 non gérées en cas de paramètres manquants.</p></div>
+          <div class="card reveal"><div class="icon-tile"><i class="bi bi-shield-exclamation"></i></div><h3>Constats de sécurité</h3><p>Des avis crédités, ainsi que des sessions qui restent actives après une réinitialisation de mot de passe par un administrateur et des erreurs 500 non gérées en cas de paramètres manquants.</p></div>
           <div class="card reveal"><div class="icon-tile"><i class="bi bi-translate"></i></div><h3>Internationalisation</h3><p>Audit des incohérences français-anglais dans plus de 7 modules, le plus important regroupement de tickets.</p></div>
           <div class="card reveal"><div class="icon-tile"><i class="bi bi-exclamation-octagon"></i></div><h3>Renforcement de la gestion des erreurs</h3><p>Réponses d'erreur non JSON, <code>DateTime</code> TypeErrors, HTTP 500 en cas de paramètres manquants, fuites d'encodage d'entités HTML.</p></div>
           <div class="card reveal"><div class="icon-tile"><i class="bi bi-database-gear"></i></div><h3>Ingénierie des données</h3><p>Correctifs idempotents d'initialisation de projets et de cohortes, réaffectation de candidats, outil de suppression respectant les clés étrangères.</p></div>

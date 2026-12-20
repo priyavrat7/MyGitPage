@@ -2,7 +2,7 @@
 
 Run from anywhere:  python3 _src/build.py
 """
-import re, sys, pathlib
+import json, re, sys, pathlib
 S = pathlib.Path(__file__).resolve().parent; site = S.parent
 BASE = "https://priyavrat7.github.io/MyGitPage/"
 H = (S/"tpl/header.html").read_text(); F = (S/"tpl/footer.html").read_text()
@@ -18,6 +18,14 @@ FR_FTR = {
   'aria-label="Email"': 'aria-label="Courriel"', 'aria-label="Techamana profile"': 'aria-label="Profil Techamana"',
   "© Priyavrat Dev Sharma. All rights reserved.": "© Priyavrat Dev Sharma. Tous droits réservés.",
   "Last updated November 2026": "Dernière mise à jour : novembre 2026"}
+
+# Typed values inside data-stat elements are refreshed from the data file at build time,
+# so the pages are right even before (or without) the script that updates them live.
+STATS = json.loads((site/"data/opensource.json").read_text())["totals"]
+
+def fill(html):
+    return re.sub(r'(<span\b[^>]*\bdata-stat="(\w+)"[^>]*>)[^<]*(</span>)',
+                  lambda m: m[1] + str(STATS[m[2]]) + m[3] if m[2] in STATS else m[0], html)
 
 def tr(s, table):
     for a, b in table.items(): s = s.replace(a, b)
@@ -101,7 +109,7 @@ def page(name, raw, lang):
         out = re.sub(r'(href|src)="assets/', r'\1="../assets/', out)
         out = out.replace('href="index.html"', 'href="index.html"')
     dest = site / ("fr" if fr else "") / name
-    dest.parent.mkdir(exist_ok=True); dest.write_text(out); print("built", ("fr/" if fr else "") + name)
+    dest.parent.mkdir(exist_ok=True); dest.write_text(fill(out)); print("built", ("fr/" if fr else "") + name)
 
 for p in sorted((S/"parts").glob("*.html")): page(p.name, p.read_text(), "en")
 for p in sorted((S/"parts_fr").glob("*.html")): page(p.name, p.read_text(), "fr")

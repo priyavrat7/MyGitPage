@@ -1,5 +1,31 @@
 {
-  "private_offsets_as_of": "2026-11-21",
+  "advisories": [
+    {
+      "cvss": 5.4,
+      "cwes": [
+        "CWE-862"
+      ],
+      "id": "GHSA-f488-7r46-r42v",
+      "published": "2026-11-13",
+      "repo": "aces/Loris",
+      "severity": "medium",
+      "summary": "Authorization bypass allows restricted editors to access out-of-scope user accounts via direct edit URL",
+      "url": "https://github.com/aces/Loris/security/advisories/GHSA-f488-7r46-r42v"
+    },
+    {
+      "cvss": 4.3,
+      "cwes": [
+        "CWE-639"
+      ],
+      "id": "GHSA-3vv3-x7q8-46vr",
+      "published": "2026-11-13",
+      "repo": "aces/Loris",
+      "severity": "medium",
+      "summary": "Authorization Bypass Through User-Controlled Key in timepoint_list",
+      "url": "https://github.com/aces/Loris/security/advisories/GHSA-3vv3-x7q8-46vr"
+    }
+  ],
+  "private_offsets_as_of": "2026-12-19",
   "prs": {
     "CiscoTestAutomation/genielibs#208": "merged",
     "CiscoTestAutomation/genielibs#210": "open",
@@ -28,6 +54,20 @@
     "aces/Loris#11310": "merged",
     "aces/Loris#11311": "merged",
     "aces/Loris#11321": "open",
+    "aces/Loris#11322": "open",
+    "aces/Loris#11323": "open",
+    "aces/Loris#11325": "open",
+    "aces/Loris#11326": "open",
+    "aces/Loris#11331": "open",
+    "aces/Loris#11332": "open",
+    "aces/Loris#11333": "open",
+    "aces/Loris#11334": "open",
+    "aces/Loris#11335": "open",
+    "aces/Loris#11336": "open",
+    "aces/Loris#11339": "open",
+    "aces/Loris#11340": "open",
+    "aces/Loris#11343": "open",
+    "aces/Loris#11344": "open",
     "cisco-ai-defense/ai-defense-python-sdk#116": "merged",
     "cisco-open/k8s-objectmatcher#110": "merged",
     "julia-pfarr/HarmoniCA#25": "merged",
@@ -44,14 +84,57 @@
     "open": 22,
     "prs": 52
   },
+  "repos": [
+    {
+      "merged": 18,
+      "open": 19,
+      "repo": "aces/Loris"
+    },
+    {
+      "merged": 4,
+      "open": 0,
+      "repo": "julia-pfarr/HarmoniCA"
+    },
+    {
+      "merged": 2,
+      "open": 0,
+      "repo": "meraki/dashboard-api-python"
+    },
+    {
+      "merged": 1,
+      "open": 0,
+      "repo": "cisco-ai-defense/ai-defense-python-sdk"
+    },
+    {
+      "merged": 1,
+      "open": 0,
+      "repo": "cisco-open/k8s-objectmatcher"
+    },
+    {
+      "merged": 1,
+      "open": 2,
+      "repo": "CiscoTestAutomation/genielibs"
+    }
+  ],
   "totals": {
+    "advisories": 2,
+    "backports_merged": 12,
+    "backports_open": 15,
+    "cisco_merged": 5,
+    "cisco_open": 2,
+    "cisco_prs": 7,
     "closed": 4,
+    "contrib_merged": 46,
+    "harmonica_merged": 4,
     "issues": 32,
+    "loris_core_merged": 18,
+    "loris_fork_merged": 19,
+    "loris_merged": 37,
     "merge_rate": 93,
-    "merged": 54,
-    "open": 25,
-    "prs": 83
+    "merged": 57,
+    "open": 26,
+    "prs": 87
   },
-  "updated": "2026-12-07",
+  "updated": "2026-12-19",
   "user": "priyavrat7"
 }

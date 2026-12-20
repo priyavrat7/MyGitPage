@@ -37,8 +37,8 @@ image: priv6.jpg
     <!-- PROOF -->
     <div class="wrap stats-band">
       <div class="stats reveal">
-        <div class="stat"><b><span class="grad">2</span></b><span>Avis de sécurité publiés à mon crédit (CWE-862, CWE-639)</span></div>
-        <div class="stat"><b><span class="grad" data-stat="merged">53</span></b><span>Pull requests fusionnées dans LORIS, Cisco, Meraki et HarmoniCA</span></div>
+        <div class="stat"><b><span class="grad" data-stat="advisories">2</span></b><span>Avis de sécurité publiés à mon crédit</span></div>
+        <div class="stat"><b><span class="grad" data-stat="contrib_merged">46</span></b><span>Pull requests fusionnées dans LORIS, Cisco, Meraki et d'autres projets open source</span></div>
         <div class="stat"><b><span class="grad">99&nbsp;%</span></b><span>Plus rapide : heuristique de routage UAV par rapport au ILP exact avec CPLEX (IEEE ICC 2025)</span></div>
         <div class="stat"><b><span class="grad">700+</span></b><span>Étudiants encadrés en programmation, réseautique et apprentissage automatique</span></div>
       </div>
@@ -53,7 +53,7 @@ image: priv6.jpg
         </div>
         <div class="grid g4">
           <div class="card reveal"><div class="icon-tile"><i class="bi bi-window-stack"></i></div><h3>Logiciels de recherche et full-stack</h3><p>Plateforme de recherche clinique LORIS : PHP, React, MySQL, migrations SQL et modernisation de jQuery vers React.</p></div>
-          <div class="card reveal"><div class="icon-tile"><i class="bi bi-shield-lock"></i></div><h3>Sécurité et assurance qualité</h3><p>Modélisation des menaces RBAC et sessions, deux avis crédités, rétroportages de correctifs de sécurité et tests de versions systématiques.</p></div>
+          <div class="card reveal"><div class="icon-tile"><i class="bi bi-shield-lock"></i></div><h3>Sécurité et assurance qualité</h3><p>Modélisation des menaces RBAC et sessions, avis crédités, rétroportages de correctifs de sécurité et tests de versions systématiques.</p></div>
           <div class="card reveal"><div class="icon-tile"><i class="bi bi-hdd-network"></i></div><h3>Réseautique et systèmes distribués</h3><p>Recherche en routage UAV/IdO, analyse d'AODV/DSDV/DSR, Paxos, ZooKeeper et outils d'automatisation Cisco.</p></div>
           <div class="card reveal"><div class="icon-tile"><i class="bi bi-cpu"></i></div><h3>Apprentissage automatique appliqué et IdO</h3><p>Entraînement avec PyTorch DDP, diffusion en continu en périphérie avec Kafka/Redis, micrologiciel BLE et systèmes embarqués.</p></div>
         </div>
@@ -70,7 +70,7 @@ image: priv6.jpg
         <div class="grid g2">
           <article class="card hover reveal">
             <span class="tag"><i class="bi bi-shield-check"></i> Recherche en sécurité</span>
-            <h3>Deux avis de sécurité LORIS crédités</h3>
+            <h3>Avis de sécurité LORIS crédités</h3>
             <p>La modélisation des menaces RBAC et sessions a révélé un contournement d'autorisation dans <code>user_accounts</code> (CWE-862, CVSS 5.4) et un IDOR dans <code>timepoint_list</code> (CWE-639, CVSS 4.3). Publiés le 13 novembre 2026 et corrigés dans LORIS 27.0.4 et 28.0.2.</p>
             <div class="chips"><span>PHP</span><span>RBAC</span><span>Divulgation responsable</span></div>
             <div class="card-foot">
@@ -128,7 +128,7 @@ image: priv6.jpg
               <tr><td class="repo">CiscoTestAutomation/genielibs</td><td><a href="https://github.com/CiscoTestAutomation/genielibs/pull/208" target="_blank" rel="noopener noreferrer">Update pyasn1 pin to 0.6.4</a><span class="sub">Cisco pyATS et Genie</span></td><td>Corrige trois CVE de déni de service</td><td><span class="pill merged" data-pr="CiscoTestAutomation/genielibs#208">Fusionnée</span></td></tr>
               <tr><td class="repo">meraki/dashboard-api-python</td><td><a href="https://github.com/meraki/dashboard-api-python/pull/485" target="_blank" rel="noopener noreferrer">Register 5 missing API categories</a><span class="sub">nac, secureConnect, support, users, assistant</span></td><td>Rend les nouveaux points d'accès Meraki utilisables dans le SDK officiel</td><td><span class="pill merged" data-pr="meraki/dashboard-api-python#485">Fusionnée</span></td></tr>
               <tr><td class="repo">meraki/dashboard-api-python</td><td><a href="https://github.com/meraki/dashboard-api-python/pull/498" target="_blank" rel="noopener noreferrer">Test that all 22 API categories initialize</a></td><td>Le test précédent ne couvrait que 10 catégories sur 22</td><td><span class="pill merged" data-pr="meraki/dashboard-api-python#498">Fusionnée</span></td></tr>
-              <tr><td class="repo">cisco-open/k8s-objectmatcher</td><td><a href="https://github.com/cisco-open/k8s-objectmatcher/pull/110" target="_blank" rel="noopener noreferrer">Fix volumeClaimTemplate diff bug (Go)</a></td><td>Élimine les diffs StatefulSet erronés</td><td><span class="pill open" data-pr="cisco-open/k8s-objectmatcher#110">Ouverte</span></td></tr>
+              <tr><td class="repo">cisco-open/k8s-objectmatcher</td><td><a href="https://github.com/cisco-open/k8s-objectmatcher/pull/110" target="_blank" rel="noopener noreferrer">Fix volumeClaimTemplate diff bug (Go)</a></td><td>Élimine les diffs StatefulSet erronés</td><td><span class="pill merged" data-pr="cisco-open/k8s-objectmatcher#110">Fusionnée</span></td></tr>
               <tr><td class="repo">aces/Loris</td><td><a href="https://github.com/aces/Loris/security/advisories/GHSA-f488-7r46-r42v" target="_blank" rel="noopener noreferrer">Authorization bypass in user_accounts</a><span class="sub">Rapporteur crédité · CWE-862 · CVSS 5.4</span></td><td>Corrigé dans LORIS 27.0.4 et 28.0.2</td><td><span class="pill pub">Avis</span></td></tr>
               <tr><td class="repo">aces/Loris</td><td><a href="https://github.com/aces/Loris/security/advisories/GHSA-3vv3-x7q8-46vr" target="_blank" rel="noopener noreferrer">IDOR in timepoint_list</a><span class="sub">Rapporteur crédité · CWE-639 · CVSS 4.3</span></td><td>A mis fin à l'énumération des dossiers de candidats</td><td><span class="pill pub">Avis</span></td></tr>
               <tr><td class="repo">aces/Loris</td><td><a href="https://github.com/aces/Loris/pull/11299" target="_blank" rel="noopener noreferrer">Backport file-download path traversal fix</a><span class="sub">Plus 11 autres rétroportages de sécurité vers 26.0</span></td><td>Protège les anciennes versions prises en charge</td><td><span class="pill merged" data-pr="aces/Loris#11299">Fusionnée</span></td></tr>

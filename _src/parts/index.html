@@ -37,8 +37,8 @@ image: priv6.jpg
     <!-- PROOF -->
     <div class="wrap stats-band">
       <div class="stats reveal">
-        <div class="stat"><b><span class="grad">2</span></b><span>Published security advisories credited to me (CWE-862, CWE-639)</span></div>
-        <div class="stat"><b><span class="grad" data-stat="merged">53</span></b><span>Merged pull requests across LORIS, Cisco, Meraki and HarmoniCA</span></div>
+        <div class="stat"><b><span class="grad" data-stat="advisories">2</span></b><span>Published security advisories credited to me</span></div>
+        <div class="stat"><b><span class="grad" data-stat="contrib_merged">46</span></b><span>Merged pull requests to LORIS, Cisco, Meraki and other open-source projects</span></div>
         <div class="stat"><b><span class="grad">99%</span></b><span>Faster UAV routing heuristic vs exact CPLEX ILP (IEEE ICC 2025)</span></div>
         <div class="stat"><b><span class="grad">700+</span></b><span>Students taught across programming, networking and ML</span></div>
       </div>
@@ -53,7 +53,7 @@ image: priv6.jpg
         </div>
         <div class="grid g4">
           <div class="card reveal"><div class="icon-tile"><i class="bi bi-window-stack"></i></div><h3>Research software &amp; full-stack</h3><p>LORIS clinical research platform: PHP, React, MySQL, SQL migrations and jQuery-to-React modernization.</p></div>
-          <div class="card reveal"><div class="icon-tile"><i class="bi bi-shield-lock"></i></div><h3>Security &amp; release QA</h3><p>RBAC and session threat modeling, two credited advisories, security backports and systematic release testing.</p></div>
+          <div class="card reveal"><div class="icon-tile"><i class="bi bi-shield-lock"></i></div><h3>Security &amp; release QA</h3><p>RBAC and session threat modeling, credited advisories, security backports and systematic release testing.</p></div>
           <div class="card reveal"><div class="icon-tile"><i class="bi bi-hdd-network"></i></div><h3>Networking &amp; distributed systems</h3><p>UAV/IoT routing research, AODV/DSDV/DSR analysis, Paxos, ZooKeeper and Cisco automation tooling.</p></div>
           <div class="card reveal"><div class="icon-tile"><i class="bi bi-cpu"></i></div><h3>Applied ML &amp; IoT</h3><p>PyTorch DDP training, Kafka/Redis edge streaming, BLE firmware and embedded systems.</p></div>
         </div>
@@ -70,7 +70,7 @@ image: priv6.jpg
         <div class="grid g2">
           <article class="card hover reveal">
             <span class="tag"><i class="bi bi-shield-check"></i> Security research</span>
-            <h3>Two credited LORIS security advisories</h3>
+            <h3>Credited LORIS security advisories</h3>
             <p>RBAC and session threat modeling found an authorization bypass in <code>user_accounts</code> (CWE-862, CVSS 5.4) and an IDOR in <code>timepoint_list</code> (CWE-639, CVSS 4.3). Published 13 Nov 2026 and fixed in LORIS 27.0.4 and 28.0.2.</p>
             <div class="chips"><span>PHP</span><span>RBAC</span><span>Responsible disclosure</span></div>
             <div class="card-foot">
@@ -128,7 +128,7 @@ image: priv6.jpg
               <tr><td class="repo">CiscoTestAutomation/genielibs</td><td><a href="https://github.com/CiscoTestAutomation/genielibs/pull/208" target="_blank" rel="noopener noreferrer">Update pyasn1 pin to 0.6.4</a><span class="sub">Cisco pyATS and Genie</span></td><td>Fixes three denial of service CVEs</td><td><span class="pill merged" data-pr="CiscoTestAutomation/genielibs#208">Merged</span></td></tr>
               <tr><td class="repo">meraki/dashboard-api-python</td><td><a href="https://github.com/meraki/dashboard-api-python/pull/485" target="_blank" rel="noopener noreferrer">Register 5 missing API categories</a><span class="sub">nac, secureConnect, support, users, assistant</span></td><td>Makes new Meraki endpoints usable in the official SDK</td><td><span class="pill merged" data-pr="meraki/dashboard-api-python#485">Merged</span></td></tr>
               <tr><td class="repo">meraki/dashboard-api-python</td><td><a href="https://github.com/meraki/dashboard-api-python/pull/498" target="_blank" rel="noopener noreferrer">Test that all 22 API categories initialize</a></td><td>Test previously covered only 10 of 22</td><td><span class="pill merged" data-pr="meraki/dashboard-api-python#498">Merged</span></td></tr>
-              <tr><td class="repo">cisco-open/k8s-objectmatcher</td><td><a href="https://github.com/cisco-open/k8s-objectmatcher/pull/110" target="_blank" rel="noopener noreferrer">Fix volumeClaimTemplate diff bug (Go)</a></td><td>Removes spurious StatefulSet diffs</td><td><span class="pill open" data-pr="cisco-open/k8s-objectmatcher#110">Open</span></td></tr>
+              <tr><td class="repo">cisco-open/k8s-objectmatcher</td><td><a href="https://github.com/cisco-open/k8s-objectmatcher/pull/110" target="_blank" rel="noopener noreferrer">Fix volumeClaimTemplate diff bug (Go)</a></td><td>Removes spurious StatefulSet diffs</td><td><span class="pill merged" data-pr="cisco-open/k8s-objectmatcher#110">Merged</span></td></tr>
               <tr><td class="repo">aces/Loris</td><td><a href="https://github.com/aces/Loris/security/advisories/GHSA-f488-7r46-r42v" target="_blank" rel="noopener noreferrer">Authorization bypass in user_accounts</a><span class="sub">Credited reporter · CWE-862 · CVSS 5.4</span></td><td>Fixed in LORIS 27.0.4 and 28.0.2</td><td><span class="pill pub">Advisory</span></td></tr>
               <tr><td class="repo">aces/Loris</td><td><a href="https://github.com/aces/Loris/security/advisories/GHSA-3vv3-x7q8-46vr" target="_blank" rel="noopener noreferrer">IDOR in timepoint_list</a><span class="sub">Credited reporter · CWE-639 · CVSS 4.3</span></td><td>Stopped candidate record enumeration</td><td><span class="pill pub">Advisory</span></td></tr>
               <tr><td class="repo">aces/Loris</td><td><a href="https://github.com/aces/Loris/pull/11299" target="_blank" rel="noopener noreferrer">Backport file-download path traversal fix</a><span class="sub">Plus 11 more security backports to 26.0</span></td><td>Protects older supported releases</td><td><span class="pill merged" data-pr="aces/Loris#11299">Merged</span></td></tr>

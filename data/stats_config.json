@@ -1,0 +1,6 @@
+{
+  "_note": "watch_repos: also checked for advisories crediting you (add a repo here if you report to it without ever having a PR merged there). hide_repos: never listed or counted on the site.",
+  "watch_repos": ["aces/Loris"],
+  "hide_repos": [],
+  "cisco_owners": ["CiscoTestAutomation", "meraki", "cisco-ai-defense", "cisco-open"]
+}

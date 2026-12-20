@@ -95,11 +95,16 @@
           if (typeof v === 'number') el.textContent = v;
         });
         document.querySelectorAll('[data-pr]').forEach(function (el) {
-          var st = d.prs && d.prs[el.getAttribute('data-pr')];
-          if (!st || !labels[st]) return;
+          // one badge may cover several pull requests (space separated)
+          var all = el.getAttribute('data-pr').split(' ').map(function (k) { return d.prs && d.prs[k]; });
+          if (all.some(function (s) { return !s; })) return;
+          var st = all.indexOf('open') > -1 ? 'open' : all.indexOf('merged') > -1 ? 'merged' : 'closed';
+          if (!labels[st]) return;
           el.className = 'pill ' + st;
           el.textContent = labels[st];
         });
+        addAdvisories(d.advisories || []);
+        listRepos(d.repos || []);
         document.querySelectorAll('[data-updated]').forEach(function (el) {
           if (!d.updated) return;
           var dt = new Date(d.updated + 'T12:00:00');
@@ -108,6 +113,63 @@
       })
       .catch(function () { /* keep the static values */ });
   })();
+
+  /* Elements built from the data file use textContent only: the text comes from GitHub. */
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  function link(href, text, cls) {
+    var a = el('a', cls, text);
+    a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    return a;
+  }
+
+  /* Cards for newly published advisories that the page does not already describe. */
+  function addAdvisories(list) {
+    var box = document.querySelector('[data-advisory-list]');
+    if (!box) return;
+    var fr = root.lang === 'fr';
+    var levels = fr ? { low: 'Faible', medium: 'Modérée', high: 'Élevée', critical: 'Critique' }
+                    : { low: 'Low', medium: 'Moderate', high: 'High', critical: 'Critical' };
+    list.forEach(function (a) {
+      if (!/^GHSA-[\w-]+$/.test(a.id) || String(a.url).indexOf('https://github.com/') !== 0) return;
+      if (box.querySelector('[data-advisory="' + a.id + '"]')) return;
+      var card = el('article', 'card');
+      card.setAttribute('data-advisory', a.id);
+      var tags = el('div');
+      tags.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
+      tags.appendChild(el('span', 'pill pub', (levels[a.severity] || a.severity || '') + (a.cvss ? ' · CVSS ' + a.cvss : '')));
+      (a.cwes || []).forEach(function (c) { tags.appendChild(el('span', 'pill closed', c)); });
+      var foot = el('div', 'card-foot');
+      foot.appendChild(link(a.url, a.id, 'link'));
+      card.appendChild(tags);
+      card.appendChild(el('h3', 'mt-2', a.summary));
+      card.appendChild(el('p', 'small', a.repo + ' · ' + new Date(a.published + 'T12:00:00')
+        .toLocaleDateString(fr ? 'fr-CA' : 'en-CA', { day: 'numeric', month: 'long', year: 'numeric' })));
+      card.appendChild(foot);
+      box.appendChild(card);
+    });
+  }
+
+  /* Every public project with a merged pull request, new ones included. */
+  function listRepos(list) {
+    var body = document.querySelector('[data-repo-list]');
+    if (!body || !list.length) return;
+    list.forEach(function (r) {
+      if (!/^[\w.-]+\/[\w.-]+$/.test(r.repo)) return;
+      var tr = el('tr'), name = el('td', 'repo');
+      name.appendChild(link('https://github.com/' + r.repo + '/pulls?q=is%3Apr+author%3Apriyavrat7', r.repo));
+      tr.appendChild(name);
+      tr.appendChild(el('td', '', String(r.merged)));
+      tr.appendChild(el('td', '', String(r.open)));
+      body.appendChild(tr);
+    });
+    body.closest('section').hidden = false;
+  }
 
   /* Print resume */
   var printBtn = document.getElementById('print-resume');
