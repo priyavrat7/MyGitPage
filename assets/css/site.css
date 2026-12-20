@@ -456,6 +456,7 @@ details.more-box .table-wrap { border-radius: var(--radius-sm); }
   .section { padding: 48px 0; }
   .cta-band { padding: 28px 22px; }
   .card { padding: 20px; }
+  .card.profile-card { padding: 0; }      /* the photo stays edge to edge */
   .card-media { margin: -20px -20px 16px; }
   .award-list li { flex-wrap: wrap; }
   .award-list .when { margin-left: 32px; padding-left: 0; }
