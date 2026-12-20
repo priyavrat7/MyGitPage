@@ -22,6 +22,8 @@ QUERIES = {
     "closed": "is:private type:pr is:closed is:unmerged",
     "issues": "is:private type:issue",
     "loris_fork_merged": f"repo:{FORK} type:pr is:merged",
+    "loris_fork_prs": f"repo:{FORK} type:pr",
+    "loris_fork_closed": f"repo:{FORK} type:pr is:closed is:unmerged",
 }
 
 

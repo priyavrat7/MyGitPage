@@ -105,14 +105,17 @@ def advisories_for(repo):
 def contributions(config, offsets):
     """Per-project numbers and advisories, discovered from your public pull requests."""
     repos, backports = {}, {"merged": 0, "open": 0}
+    authored, closed = 0, 0                               # public PRs to other people's repos
     for item in search_all(f"author:{USER} is:pr is:public -user:{USER}"):
         repo = item["repository_url"].split("/repos/", 1)[1]
         if repo in config["hide_repos"]:
             continue
         merged = bool((item.get("pull_request") or {}).get("merged_at"))
         state = "merged" if merged else ("open" if item["state"] == "open" else None)
+        authored += 1
         if state is None:
-            continue                                      # closed without merging
+            closed += 1                                   # closed without merging
+            continue
         repos.setdefault(repo, {"merged": 0, "open": 0})[state] += 1
         if repo == "aces/Loris" and "backport" in item["title"].lower():
             backports[state] += 1
@@ -126,10 +129,14 @@ def contributions(config, offsets):
     def total(name, state):
         return repos.get(name, {}).get(state, 0)
 
+    merged_all = sum(v["merged"] for v in listed.values()) + offsets.get("loris_fork_merged", 0)
+    decided = merged_all + closed + offsets.get("loris_fork_closed", 0)
     cisco = [v for r, v in repos.items() if r.split("/")[0] in config["cisco_owners"]]
     numbers = {
         "advisories": len(advisories),
-        "contrib_merged": sum(v["merged"] for v in listed.values()) + offsets.get("loris_fork_merged", 0),
+        "contrib_prs": authored + offsets.get("loris_fork_prs", 0),
+        "contrib_merged": merged_all,
+        "contrib_merge_rate": round(100 * merged_all / decided) if decided else 0,
         "loris_core_merged": total("aces/Loris", "merged"),
         "loris_fork_merged": offsets.get("loris_fork_merged", 0),
         "loris_merged": total("aces/Loris", "merged") + offsets.get("loris_fork_merged", 0),

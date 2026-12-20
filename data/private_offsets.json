@@ -6,5 +6,7 @@
   "open": 4,
   "closed": 1,
   "issues": 1,
-  "loris_fork_merged": 19
+  "loris_fork_merged": 19,
+  "loris_fork_prs": 21,
+  "loris_fork_closed": 0
 }
