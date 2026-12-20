@@ -2,7 +2,7 @@
 
 Run from anywhere:  python3 _src/build.py
 """
-import json, re, sys, pathlib
+import datetime, json, re, sys, pathlib
 S = pathlib.Path(__file__).resolve().parent; site = S.parent
 BASE = "https://priyavrat7.github.io/MyGitPage/"
 H = (S/"tpl/header.html").read_text(); F = (S/"tpl/footer.html").read_text()
@@ -17,7 +17,7 @@ FR_FTR = {
   ">Explore<": ">Explorer<", ">More<": ">Plus<", "IEEE ICC 2025 paper": "Article IEEE ICC 2025",
   'aria-label="Email"': 'aria-label="Courriel"', 'aria-label="Techamana profile"': 'aria-label="Profil Techamana"',
   "© Priyavrat Dev Sharma. All rights reserved.": "© Priyavrat Dev Sharma. Tous droits réservés.",
-  "Last updated November 2026": "Dernière mise à jour : novembre 2026"}
+  "Last updated {{UPDATED}}": "Dernière mise à jour : {{UPDATED}}"}
 
 # Typed values inside data-stat elements are refreshed from the data file at build time,
 # so the pages are right even before (or without) the script that updates them live.
@@ -26,6 +26,25 @@ STATS = json.loads((site/"data/opensource.json").read_text())["totals"]
 def fill(html):
     return re.sub(r'(<span\b[^>]*\bdata-stat="(\w+)"[^>]*>)[^<]*(</span>)',
                   lambda m: m[1] + str(STATS[m[2]]) + m[3] if m[2] in STATS else m[0], html)
+
+# "Last updated" in the footer and lastmod in the sitemap move only when a page's content changes.
+PAGES = {}                                   # public URL -> (language, destination, html)
+MONTHS = {"en": "January February March April May June July August September October November December".split(),
+          "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()}
+FOOTER_DATE = re.compile(r"(Last updated|Dernière mise à jour :) [^<]*")
+
+def publish():
+    sitemap = site/"sitemap.xml"; xml = sitemap.read_text()
+    for url, (lang, dest, out) in PAGES.items():
+        old = dest.read_text() if dest.exists() else ""
+        if FOOTER_DATE.sub("", old) != FOOTER_DATE.sub("", out.replace("{{UPDATED}}", "")):
+            xml = re.sub(rf"(<loc>{re.escape(url)}</loc><lastmod>)[^<]*", rf"\g<1>{datetime.date.today()}", xml)
+    sitemap.write_text(xml)
+    newest = datetime.date.fromisoformat(max(re.findall(r"<lastmod>([^<]+)", xml)))
+    for lang, dest, out in PAGES.values():
+        dest.parent.mkdir(exist_ok=True)
+        dest.write_text(out.replace("{{UPDATED}}", f"{MONTHS[lang][newest.month - 1]} {newest.year}"))
+        print("built", dest.relative_to(site))
 
 def tr(s, table):
     for a, b in table.items(): s = s.replace(a, b)
@@ -109,7 +128,8 @@ def page(name, raw, lang):
         out = re.sub(r'(href|src)="assets/', r'\1="../assets/', out)
         out = out.replace('href="index.html"', 'href="index.html"')
     dest = site / ("fr" if fr else "") / name
-    dest.parent.mkdir(exist_ok=True); dest.write_text(fill(out)); print("built", ("fr/" if fr else "") + name)
+    PAGES[url] = (lang, dest, fill(out))
 
 for p in sorted((S/"parts").glob("*.html")): page(p.name, p.read_text(), "en")
 for p in sorted((S/"parts_fr").glob("*.html")): page(p.name, p.read_text(), "fr")
+publish()

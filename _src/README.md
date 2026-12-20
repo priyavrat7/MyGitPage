@@ -26,3 +26,5 @@ and `build.py` also writes the current `data-stat` values into the built pages.
 The public API cannot see private repositories, so `scripts/update_private_counts.py` counts them with your
 own `gh` login and updates `data/private_offsets.json`. Only totals are published.
 `sh scripts/install_private_counts_schedule.sh` runs it weekly on macOS.
+
+The footer's "Last updated" month and the sitemap dates are set by `build.py` when a page's content changes.
