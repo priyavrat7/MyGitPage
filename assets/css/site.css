@@ -115,7 +115,29 @@ ul { list-style: none; }
   cursor: pointer; font-size: 1.05rem;
 }
 .icon-btn:hover { border-color: var(--accent); }
-.menu-btn { display: none; }
+.menu-btn { display: none; }        /* page links are always visible, so no menu button */
+
+/* make the bar easy to notice once the page is scrolled */
+html { scroll-padding-top: 84px; }
+.site-header { transition: background .2s, box-shadow .2s; }
+.site-header.scrolled { background: var(--bg); box-shadow: 0 8px 24px rgba(0, 0, 0, .28); }
+.site-header.scrolled .nav a { color: var(--text); }
+.nav a { position: relative; white-space: nowrap; }
+.nav a[aria-current="page"]::after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+.nav a[href="resume.html"], .site-header.scrolled .nav a[href="resume.html"] {
+  color: var(--on-accent); font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+.nav a[href="resume.html"]:hover { filter: brightness(1.08); }
+.nav a[href="resume.html"]::after { display: none; }
+.scroll-progress {
+  position: absolute; left: 0; bottom: -2px; width: 100%; height: 3px;
+  transform: scaleX(0); transform-origin: left;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); pointer-events: none;
+}
 
 /* ---------- buttons ---------- */
 .btn {
@@ -429,14 +451,17 @@ details.more-box .table-wrap { border-radius: var(--radius-sm); }
   .nav a { padding: 8px 9px; font-size: .88rem; }
 }
 @media (max-width: 960px) {
-  .menu-btn { display: grid; }
+  html { scroll-padding-top: 124px; }
+  .nav-wrap { flex-wrap: wrap; height: auto; row-gap: 0; padding-top: 10px; }
   .nav {
-    position: fixed; inset: 66px 0 auto 0; flex-direction: column; align-items: stretch; gap: 2px;
-    padding: 12px 16px 18px; background: var(--bg); border-bottom: 1px solid var(--line);
-    transform: translateY(-120%); transition: transform .25s ease; box-shadow: var(--shadow);
+    order: 3; width: calc(100% + 40px); margin: 6px -20px 0; padding: 0 16px 8px;
+    overflow-x: auto; scrollbar-width: none; gap: 4px;
   }
-  .nav.open { transform: none; }
-  .nav a { padding: 12px 14px; font-size: 1rem; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav.more-left, .nav.more-right { -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l, 0%), #000 var(--fade-r, 100%), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l, 0%), #000 var(--fade-r, 100%), transparent); }
+  .nav.more-left { --fade-l: 12%; }
+  .nav.more-right { --fade-r: 84%; }
+  .nav a { flex: none; padding: 8px 12px; font-size: .9rem; }
   .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
   .hero-photo { order: -1; }
   .photo-frame { width: 250px; height: 267px; }

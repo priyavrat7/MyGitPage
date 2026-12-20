@@ -1,4 +1,4 @@
-/* Portfolio site behaviour: theme toggle, mobile nav, project filters, scroll reveal. */
+/* Portfolio site behaviour: theme toggle, header, project filters, scroll reveal. */
 (function () {
   var root = document.documentElement;
   root.classList.remove('no-js');
@@ -29,22 +29,37 @@
     });
   }
 
-  /* Mobile navigation */
-  var menuBtn = document.querySelector('.menu-btn');
+  /* Header: stronger once scrolled, reading-progress line, current page kept in view */
+  var header = document.querySelector('.site-header');
   var nav = document.getElementById('nav');
-  if (menuBtn && nav) {
-    menuBtn.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      menuBtn.innerHTML = open ? '<i class="bi bi-x-lg"></i>' : '<i class="bi bi-list"></i>';
-    });
-    nav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') {
-        nav.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.innerHTML = '<i class="bi bi-list"></i>';
-      }
-    });
+  if (header) {
+    var bar = document.createElement('div');
+    bar.className = 'scroll-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    header.appendChild(bar);
+    var onScroll = function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      header.classList.toggle('scrolled', window.scrollY > 10);
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+  }
+  if (nav) {
+    // on narrow screens the link row scrolls sideways: fade its edge while more links are hidden
+    var fade = function () {
+      nav.classList.toggle('more-left', nav.scrollLeft > 4);
+      nav.classList.toggle('more-right', nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4);
+    };
+    var current = nav.querySelector('[aria-current="page"]');
+    if (current && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft += current.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - current.offsetWidth) / 2;
+    }
+    nav.addEventListener('scroll', fade, { passive: true });
+    window.addEventListener('resize', fade);
+    window.addEventListener('load', fade);
+    fade();
   }
 
   /* Project filters */
